@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuxin Qiu — Robotics, NUS</title>
 <meta name="description" content="Yuxin Qiu, M.Sc. Robotics student at the National University of Singapore. Robot learning, legged locomotion, wearable sensing for human–robot interaction.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yuxin Qiu — Robotics, NUS">
+<meta property="og:description" content="Robot learning, legged locomotion, wearable sensing for human–robot interaction. Looking for a research-assistant role on real robots.">
+<meta property="og:url" content="https://packin-n.github.io/">
+<meta property="og:image" content="https://packin-n.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +38,7 @@
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
   img, video { max-width: 100%; height: auto; display: block; }
+  .project video { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
 
   .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
 
@@ -47,10 +55,11 @@
   .hero h1 { font: 400 clamp(46px, 6vw, 72px)/1.02 var(--serif); letter-spacing: -0.015em; margin: 0 0 22px; }
   .hero .lede { font-size: 19px; line-height: 1.55; margin: 0 0 18px; max-width: 34em; }
   .hero .sub { color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+  .avail { margin: 0 0 22px; padding-left: 14px; border-left: 3px solid var(--accent); max-width: 34em; }
   .links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 500; font-size: 16px; }
 
   figure { margin: 0; }
-  .hero figure img { border: 1px solid var(--rule); background: #fff; width: 100%; }
+  .hero figure img, .hero figure video { border: 1px solid var(--rule); background: #fff; width: 100%; }
   .hero figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
   .fault { color: var(--fault); font-weight: 600; }
 
@@ -67,7 +76,7 @@
   /* projects */
   .project { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
   .project:last-child { border-bottom: 0; margin-bottom: 0; }
-  .project img { border: 1px solid var(--rule); background: #fff; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .project img, .project video { border: 1px solid var(--rule); background: #fff; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   .project .links { font-size: 15px; margin-top: 4px; }
   .course h3 { font-size: 20px; margin-bottom: 10px; }
   .course-list { margin: 0; padding-left: 1.1em; max-width: 44em; }
@@ -80,6 +89,7 @@
   .pubs .authors { display: block; }
   .pubs .venue { display: block; color: var(--muted); font-size: 15.5px; }
   .me { font-weight: 600; }
+  .pubs .origin { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
 
   /* education / experience */
   .rows { display: grid; gap: 22px; }
@@ -123,6 +133,7 @@
         <h1>Yuxin Qiu</h1>
         <p class="lede">M.Sc. Robotics student at the National University of Singapore. I train robots to keep working when parts of them fail, and build sensing and language interfaces that let people work with them.</p>
         <p class="sub">Interests: robot learning, legged locomotion, wearable sensing for human–robot interaction, and language and vision-language models for robots. Before robotics I studied materials science at Xi’an Jiaotong University, where I built language-model pipelines for materials data.</p>
+        <p class="avail">Looking for a research-assistant role with hands-on time on real robots (legged, mobile or humanoid platforms), available from December 2026.</p>
         <div class="links">
           <a href="mailto:qiuyuxin818@gmail.com">qiuyuxin818@gmail.com</a>
           <a href="https://github.com/packin-n">GitHub</a>
@@ -130,7 +141,7 @@
         </div>
       </div>
       <figure>
-        <img src="assets/go2.gif" width="720" height="406" alt="Two simulated Unitree Go2 robots side by side after the front-left calf motor dies: the learned policy keeps walking on three legs, the conventional trot controller falls.">
+        <video src="assets/go2_fault.mp4" poster="assets/go2_fault_poster.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Two simulated Unitree Go2 robots side by side after the front-left calf motor dies: the learned policy keeps walking on three legs, the conventional trot controller falls."></video>
         <figcaption><span class="fault">Front-left calf motor dies at t = 4 s.</span> Left: my PPO policy, which is never told about the failure, folds the dead leg and walks on. Right: a model-based trot controller in the same episode falls.</figcaption>
       </figure>
     </div>
@@ -141,7 +152,7 @@
       <h2 id="h-projects">Projects</h2>
       <div>
         <article class="project">
-          <img src="assets/go2_stairs.gif" width="560" height="315" alt="Simulated Go2 walking down stairs with a dead rear-right calf motor and a 5 kg load." loading="lazy">
+          <video src="assets/go2_stairs.mp4" poster="assets/go2_stairs_poster.jpg" width="720" height="405" autoplay muted loop playsinline preload="none" aria-label="Simulated Go2 walking down stairs with a dead rear-right calf motor and a 5 kg load."></video>
           <div>
             <h3>Fault-tolerant quadruped locomotion</h3>
             <p class="meta">NUS ME5418, team of 3 (primary contributor), Oct–Nov 2026. Isaac Lab, PyTorch.</p>
@@ -195,12 +206,14 @@
         <li>
           <span class="title">Knit, Breathe, Play: A Knitted Respiration Sensing Belt for Real-Time Biofeedback</span>
           <span class="authors">O. F. Erzurumluoglu, <span class="me">Y. Qiu</span>, S. Skach, A. Tuncay Atalay, O. Atalay, G. Ince, L. Cappello</span>
-          <span class="venue">E-Textiles 2026. Presented; final version in revision.</span>
+          <span class="venue">E-Textiles 2026. Presented; final version in revision. <a href="https://github.com/packin-n/Textile-Breath-Sensor-With-Game">Code</a></span>
+          <span class="origin">Started at the <a href="https://www.santannapisa.it/en/node/312062">RoboTXpower seasonal school</a>, Scuola Superiore Sant’Anna, Pisa, Feb 2026.</span>
         </li>
         <li>
           <span class="title">Combining Grammatical Evolution with LLM-based Local Search to Improve Interpretability</span>
           <span class="authors">B. Sakallioglu, F. J. J. B. Santos, D. Parra, <span class="me">Y. Qiu</span>, M. Nicolau, L. Trujillo, J. I. Hidalgo</span>
           <span class="venue">Applications of Evolutionary Computation (EvoApplications 2026), LNCS 16525, Springer. <a href="https://doi.org/10.1007/978-3-032-23607-4_14">doi:10.1007/978-3-032-23607-4_14</a></span>
+          <span class="origin">Started at the <a href="https://species-society.org/summer-school-2025/">SPECIES summer school</a>, Moraira, Spain, Aug 2025.</span>
         </li>
       </ul>
     </div>
@@ -244,5 +257,10 @@
   <div class="wrap">Last updated December 2026.</div>
 </footer>
 
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  }
+</script>
 </body>
 </html>
