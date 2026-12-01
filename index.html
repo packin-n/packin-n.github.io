@@ -69,6 +69,9 @@
   .project:last-child { border-bottom: 0; margin-bottom: 0; }
   .project img { border: 1px solid var(--rule); background: #fff; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   .project .links { font-size: 15px; margin-top: 4px; }
+  .course h3 { font-size: 20px; margin-bottom: 10px; }
+  .course-list { margin: 0; padding-left: 1.1em; max-width: 44em; }
+  .course-list li { margin-bottom: 8px; }
 
   /* publications */
   .pubs { list-style: none; margin: 0; padding: 0; }
@@ -173,35 +176,14 @@
           </div>
         </article>
 
-        <article class="project">
-          <img src="assets/turtlebot.png" width="505" height="631" style="object-position: center 30%" alt="Top view of the five-room Gazebo house used for the TurtleBot3 project." loading="lazy">
-          <div>
-            <h3>Language-commanded robots with LLMs and VLMs</h3>
-            <p class="meta">NUS EE5112, teams of 2, Sep–Oct 2026. ROS 2 Jazzy, Nav2, Gazebo, MuJoCo, YOLOv8.</p>
-            <p>A TurtleBot3 that follows plain-English commands: an LLM parser drives Nav2 room navigation, scene description, visual question answering and object approach. I built the vision-grounded approach controller and its lidar safety layer.</p>
-            <p>A second project puts the same idea on a simulated quadruped, with YOLOv8 object search: 12 of 12 targets found, 11 of 12 reached.</p>
-            <div class="links">
-              <a href="https://github.com/packin-n/llm-turtlebot3-ros2">TurtleBot3 code</a>
-              <a href="https://github.com/packin-n/llm-robodog-mujoco">Robot dog code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <img src="assets/ocr.png" width="1100" height="720" style="object-fit: contain" alt="Segmentation of the characters HD44780A00 on a microchip label: connected components, projection profile, final labels and bounding boxes." loading="lazy">
-          <div>
-            <h3>Microchip label OCR from first principles</h3>
-            <p class="meta">NUS ME5411, team of 4, Nov 2026. Python, NumPy, PyTorch.</p>
-            <p>The full vision pipeline written from scratch and tested against OpenCV and SciPy, then CNN, SOM + LVQ, MLP and SVM classifiers compared.</p>
-            <ul class="points">
-              <li>Found 1,262 duplicate images that put nearly a quarter of the test set inside the training set, and re-ran every model on a duplicate-free split (CNN 99.7 %).</li>
-            </ul>
-            <div class="links">
-              <a href="https://github.com/packin-n/microchip-ocr-from-scratch">Code</a>
-              <a href="https://github.com/packin-n/microchip-ocr-from-scratch/blob/main/docs/report.pdf">Report</a>
-            </div>
-          </div>
-        </article>
+        <div class="course">
+          <h3>Course projects</h3>
+          <ul class="course-list">
+            <li><a href="https://github.com/packin-n/llm-turtlebot3-ros2">Language-commanded TurtleBot3</a>: LLM parser driving Nav2 navigation and VLM-grounded object approach in ROS 2 (NUS EE5112).</li>
+            <li><a href="https://github.com/packin-n/llm-robodog-mujoco">Robot dog command interface</a>: LLM command parsing and YOLOv8 object search on a MuJoCo quadruped (NUS EE5112).</li>
+            <li><a href="https://github.com/packin-n/microchip-ocr-from-scratch">Microchip label OCR</a>: vision pipeline written from first principles, with a duplicate-free re-evaluation of CNN, SOM, MLP and SVM classifiers (NUS ME5411).</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
