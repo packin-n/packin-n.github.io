@@ -233,9 +233,15 @@
     <div class="wrap">
       <h2 id="h-research">Earlier research</h2>
       <div>
-        <h3>Language-model encoding of titanium-alloy processing routes</h3>
-        <p class="meta">Undergraduate thesis, Xi’an Jiaotong University, Nov 2025 – Jun 2026. Advisor: Prof. Dezhen Xue.</p>
-        <p>I built an LLM and multimodal pipeline that extracted 64,583 records from 2,249 papers, standardized them into 21,750 clean property records, and encoded multi-step heat-treatment routes as text for a further pre-trained ElementBERT. For elongation the text encoding beat expert features (R² 0.43 vs 0.35) and four other language-model encoders, and it was then used to screen 45,432 candidate Ti-6Al-4V routes.</p>
+        <h3>Language-model encoding and Pareto screening of titanium-alloy processing routes</h3>
+        <p class="meta">Undergraduate thesis, Xi’an Jiaotong University, Nov 2025 – Jun 2026. Advisor: Prof. Dezhen Xue. Done largely independently.</p>
+        <p>How a titanium alloy is processed (forged, heat-treated, aged) matters as much as what it is made of, but processing routes are long, varied sequences that are hard to turn into model inputs. I wrote them as text and let a language model encode them.</p>
+        <ul class="points">
+          <li><strong>Data.</strong> An LLM and multimodal pipeline extracted 64,583 records from 2,249 papers; a three-stage standardization left 21,750 clean property records.</li>
+          <li><strong>Representation.</strong> Each route becomes ordered key–value text, so a new kind of operation needs no new features; ElementBERT was further pre-trained on 15,861 composition–process texts.</li>
+          <li><strong>Search inside the folds.</strong> A genetic algorithm, run inside each training fold with inner cross-validation error as fitness, cut the 768-dim embeddings by over 94 % while raising accuracy. For elongation the result beat 31 expert features (R² 0.43 vs 0.35) and four other language-model encoders.</li>
+          <li><strong>Decisions under uncertainty.</strong> 45,432 candidate Ti-6Al-4V routes were ranked by the Pareto front of predicted strength and ductility (17 non-dominated routes, 1181–1422 MPa at 13–21 % elongation) and sorted into three trust tiers by ensemble disagreement and distance to the training data.</li>
+        </ul>
       </div>
     </div>
   </section>
