@@ -82,6 +82,8 @@
   .media-stack video { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border: 1px solid var(--rule); }
   .project img.wide { margin: 6px 0 14px; width: 100%; border: 1px solid var(--rule); }
   .points strong { font-weight: 600; }
+  .plain { padding-top: 4px; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .plain:last-child { border-bottom: 0; margin-bottom: 0; }
   .course h3 { font-size: 20px; margin-bottom: 10px; }
   .course-list { margin: 0; padding-left: 1.1em; max-width: 44em; }
   .course-list li { margin-bottom: 8px; }
@@ -121,9 +123,9 @@
   <div class="wrap">
     <a class="who" href="#">Yuxin Qiu</a>
     <nav aria-label="Sections">
+      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
-      <a href="#research">Research</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="assets/Yuxin_Qiu_CV.pdf">CV</a>
@@ -152,42 +154,24 @@
     </div>
   </div>
 
-  <section id="projects" aria-labelledby="h-projects">
+  <section id="research" aria-labelledby="h-research">
     <div class="wrap">
-      <h2 id="h-projects">Projects</h2>
+      <h2 id="h-research">Research</h2>
       <div>
-        <article class="project">
-          <video src="assets/go2_stairs.mp4" poster="assets/go2_stairs_poster.jpg" width="720" height="405" autoplay muted loop playsinline preload="none" aria-label="Simulated Go2 walking down stairs with a dead rear-right calf motor and a 5 kg load."></video>
-          <div>
-            <h3>Walking on after a motor fails: fault-tolerant quadruped locomotion</h3>
-            <p class="meta">NUS ME5418, team of 3 (primary contributor), Oct–Nov 2026. Isaac Lab, PyTorch, PPO.</p>
-            <p>A Unitree Go2 has to carry an unknown 0–10 kg load to a goal 10 m away while one of its 12 motors weakens or dies mid-walk. The policy is blind and is never told that anything failed; it has to notice from its own joint readings.</p>
-            <ul class="points">
-              <li><strong>Hidden-fault training.</strong> Faults are injected at random times, motors and strengths under a curriculum, so one policy learns to recover from all of them. It reaches the goal in 85 % of dead-motor episodes; a hand-tuned trot/Raibert controller reaches 9 %.</li>
-              <li><strong>Stop dragging the dead leg.</strong> A contact penalty on the failed calf, sized from a simple statics argument, cut rough-terrain falls from 40 % to 26 %.</li>
-              <li><strong>Deployable student.</strong> A teacher with privileged fault information is distilled with DAgger into a GRU policy that uses only the 45 onboard readings; rough-terrain arrival rose from 36 % to 57 %.</li>
-            </ul>
-            <div class="links">
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion">Code</a>
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/report.pdf">Report</a>
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/media/project_video.mp4">Video</a>
-            </div>
-          </div>
-        </article>
-
         <article class="project">
           <div class="media-stack">
             <video src="assets/breath_belt_demo.mp4" poster="assets/breath_belt_demo_poster.jpg" width="478" height="600" autoplay muted loop playsinline preload="none" aria-label="Stretching the knitted sensor moves the character in the game."></video>
             <img src="assets/breath_belt.jpg" width="782" height="458" alt="Knit structure of wool and conductive yarn, the finished belt, and the sensor wired to a NodeMCU ESP8266." loading="lazy">
           </div>
           <div>
-            <h3>Knit, Breathe, Play: a knitted breathing belt that drives a game in real time</h3>
-            <p class="meta">Scuola Superiore Sant’Anna and Istanbul Technical University, Feb–Nov 2026. Second author. ESP8266, Python, Pygame.</p>
-            <p>A machine-knitted strain sensor in a belt measures breathing. I built everything after the textile: the signal pipeline, the real-time phase detector, the game and the two user studies.</p>
+            <h3>Knit, Breathe, Play: a knitted breathing belt for real-time biofeedback</h3>
+            <p class="meta">Scuola Superiore Sant’Anna, Italy and Istanbul Technical University, Feb – Nov 2026. Second author; sensor testing, signal processing, game and both user studies.</p>
+            <p>Goal: turn a machine-knitted strain sensor into a reliable real-time input, and test whether feedback from it helps people follow breathing techniques.</p>
             <ul class="points">
-              <li><strong>Real-time phase detection on a soft sensor.</strong> A 10 Hz stream from the ESP8266 is calibrated per wearer and classified into inhale, hold and exhale; it agreed with the belt’s own turning points on 80 % / 88 % of inhale / exhale samples, about 1 s behind the breath.</li>
-              <li><strong>A game shaped like the breathing pattern.</strong> In Breath Journey the character rides your measured breath along a route that encodes the target rhythm, with a fit check, five techniques and a free-breathing Zen mode.</li>
-              <li><strong>Does feedback help?</strong> In a 12-person ethics-approved study, the belt group made 73 % of phase changes on time with belt feedback, against 56 % and 63 % for two baselines; median SUS 77.5.</li>
+              <li>Characterized three knitted sensor variants under a 4 cm stretch, selecting the medium one (36.7 % resistance change); set a 20 % belt preload that cut signal spikes from 14–17 to 0.8 per minute</li>
+              <li>Built a 10 Hz sensing pipeline (ESP8266 voltage divider, 0.1 s low-pass, 30 s adaptive baseline, 20 s percentile normalization, 0.8 s least-squares slope) that classifies inhale / hold / exhale and moves the game character</li>
+              <li>Developed Breath Journey (Pygame), whose route encodes five breathing techniques; in a 5-person technical study the detector matched 80 % / 88 % of inhale / exhale samples with a 0.9–1.0 s delay</li>
+              <li>Ran an ethics-approved user study (12 people): with belt feedback the belt group (n = 6) held 78 % of target holds vs 50 % / 53 % and made 73 % of phase changes on time vs 56 % / 63 % for two baselines; median SUS 77.5</li>
             </ul>
             <img class="wide" src="assets/breath_game_screens.jpg" width="1400" height="882" alt="Breath Journey screens: fit check, game with belt feedback, game with pacer, and cue only." loading="lazy">
             <div class="links">
@@ -197,12 +181,59 @@
           </div>
         </article>
 
+        <div class="plain">
+          <h3>Language-model encoding of titanium-alloy processing routes</h3>
+          <p class="meta">Undergraduate thesis (independent), Xi’an Jiaotong University, Nov 2025 – Jun 2026. Advisor: Prof. Dezhen Xue.</p>
+          <p>Goal: predict the strength and ductility of titanium alloys from free-form, multi-step processing histories gathered from the literature.</p>
+          <ul class="points">
+            <li>Built an LLM and multimodal pipeline to extract composition–process–property data from 2,249 papers (64,583 records), standardized into 21,750 property records</li>
+            <li>Encoded multi-step processing routes as ordered key–value text with a further pre-trained ElementBERT, so new operations need no new features; a genetic algorithm inside each training fold kept 20–44 of 768 dimensions</li>
+            <li>Beat 31 expert features on elongation (R² 0.43 vs 0.35) and four other language-model encoders; screened 45,432 Ti-6Al-4V routes by the Pareto front of strength and ductility, ranked by prediction uncertainty</li>
+          </ul>
+        </div>
+
+        <div class="plain">
+          <h3>LLM-guided local search for grammatical evolution</h3>
+          <p class="meta">SPECIES Summer School, Spain, Aug – Nov 2025. Research participant, team of 7; advisor: Prof. J. Ignacio Hidalgo.</p>
+          <p>Goal: make the formulas found by grammatical evolution more interpretable for clinical prediction without losing accuracy.</p>
+          <ul class="points">
+            <li>Co-developed an LLM mutation operator for PonyGE2 that, every 20 generations, has an LLM rewrite the 10 fittest formulas into more interpretable ones, checks them against the grammar and maps them back into the population</li>
+            <li>Modified the GE source code and helped test six configurations × 30 runs on clinical HbA1c data (Gemini 2.5 Flash, local Gemma 3); three LLM variants gave more interpretable models than plain GE</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <h2 id="h-projects">Robotics projects</h2>
+      <div>
+        <article class="project">
+          <video src="assets/go2_stairs.mp4" poster="assets/go2_stairs_poster.jpg" width="720" height="405" autoplay muted loop playsinline preload="none" aria-label="Simulated Go2 walking down stairs with a dead rear-right calf motor and a 5 kg load."></video>
+          <div>
+            <h3>Fault-tolerant quadruped locomotion under hidden motor failures</h3>
+            <p class="meta">NUS ME5418, Oct – Nov 2026. Team of 3, primary contributor; Isaac Lab, PyTorch, PPO.</p>
+            <p>Goal: keep a Unitree Go2 walking to its goal after a motor fails, without telling the policy that anything failed.</p>
+            <ul class="points">
+              <li>Designed a hidden-fault task on Turrisi et al.’s Go2 base: in 85 % of episodes one of 12 motors loses torque at a random time, under a 0–10 kg load on unseen rough terrain</li>
+              <li>Trained a blind PPO policy (45 inputs, 3×128 MLP) with a fault-aware critic, fault curriculum and failed-leg contact penalty: goal reached in 85 % of dead-motor runs vs 9 % for a trot/Raibert controller</li>
+              <li>Distilled a privileged teacher into a deployable GRU (256) student with DAgger on the same 45 inputs, raising rough-terrain arrival from 36 % to 57 %</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion">Code</a>
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/report.pdf">Report</a>
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/media/project_video.mp4">Video</a>
+            </div>
+          </div>
+        </article>
+
         <div class="course">
           <h3>Course projects</h3>
           <ul class="course-list">
-            <li><a href="https://github.com/packin-n/llm-turtlebot3-ros2">A TurtleBot3 you can talk to</a> (NUS EE5112, team of 2, ROS 2 Jazzy, Nav2). An LLM turns English into navigation, scene questions and “go to the red ball”. My part was the approach: a vision-language model takes 1–4 s per answer, so I turned each bounding box into a geometric sub-goal (search, align, lidar ranging, advance) run by fast local loops behind a lidar safety layer. 9 of 14 approaches succeeded with no collisions.</li>
-            <li><a href="https://github.com/packin-n/llm-robodog-mujoco">Commanding a robot dog in English</a> (NUS EE5112, team of 2, MuJoCo). I wrote the schema-constrained LLM parser, with input validation and a local emergency-stop path that never waits for the model (29 of 29 test commands), and the YOLOv8 + colour search-and-approach behaviour (11 of 12 targets reached).</li>
-            <li><a href="https://github.com/packin-n/microchip-ocr-from-scratch">Microchip label OCR from first principles</a> (NUS ME5411, team of 4). The vision pipeline written from scratch and tested against OpenCV, and a duplicate-free re-evaluation after finding test images leaking into training.</li>
+            <li><a href="https://github.com/packin-n/llm-turtlebot3-ros2">Language-commanded TurtleBot3 with vision-language grounding</a> (NUS EE5112, team of 2; ROS 2, Nav2): built the vision-guided approach controller with a lidar safety layer</li>
+            <li><a href="https://github.com/packin-n/llm-robodog-mujoco">Natural-language control of a MuJoCo quadruped</a> (NUS EE5112, team of 2): LLM command parser and YOLOv8 search-and-approach</li>
+            <li><a href="https://github.com/packin-n/microchip-ocr-from-scratch">Microchip-label OCR</a> (NUS ME5411, team of 4): image-processing pipeline written from scratch in NumPy and checked against OpenCV</li>
           </ul>
         </div>
       </div>
@@ -217,7 +248,7 @@
           <span class="title">Knit, Breathe, Play: A Knitted Respiration Sensing Belt for Real-Time Biofeedback</span>
           <span class="authors">O. F. Erzurumluoglu, <span class="me">Y. Qiu</span>, S. Skach, A. Tuncay Atalay, O. Atalay, G. Ince, L. Cappello</span>
           <span class="venue">E-Textiles 2026. Presented; final version in revision. <a href="https://github.com/packin-n/Textile-Breath-Sensor-With-Game">Code</a></span>
-          <span class="origin">Started at the <a href="https://www.santannapisa.it/en/node/312062">RoboTXpower seasonal school</a>, Scuola Superiore Sant’Anna, Pisa, Feb 2026.</span>
+          <span class="origin">Started at the <a href="https://www.santannapisa.it/en/node/312062">RoboTXpower seasonal school</a>, Scuola Superiore Sant’Anna, Pisa, Italy, Feb 2026.</span>
         </li>
         <li>
           <span class="title">Combining Grammatical Evolution with LLM-based Local Search to Improve Interpretability</span>
@@ -226,17 +257,6 @@
           <span class="origin">Started at the <a href="https://species-society.org/summer-school-2025/">SPECIES summer school</a>, Moraira, Spain, Aug 2025.</span>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <section id="research" aria-labelledby="h-research">
-    <div class="wrap">
-      <h2 id="h-research">Earlier research</h2>
-      <div>
-        <h3>Language-model encoding of titanium-alloy processing routes</h3>
-        <p class="meta">Undergraduate thesis, Xi’an Jiaotong University, Nov 2025 – Jun 2026. Advisor: Prof. Dezhen Xue.</p>
-        <p>I built an LLM pipeline that extracted 64,583 records from 2,249 papers, wrote multi-step processing routes as text for a further pre-trained ElementBERT, and selected the useful embedding dimensions with a genetic algorithm run inside each training fold. For elongation the text encoding beat expert features (R² 0.43 vs 0.35), and the models were used to screen 45,432 candidate routes by the Pareto front of strength and ductility, with uncertainty-based trust tiers.</p>
-      </div>
     </div>
   </section>
 
@@ -252,12 +272,12 @@
         <div class="row">
           <p class="what"><strong>Xi’an Jiaotong University</strong>, B.Eng. in Materials Science and Engineering (Academic Elite Program)</p>
           <span class="when">Sep 2022 – Jun 2026</span>
-          <p class="detail">GPA 90.4/100, rank 2 of 160. Thesis on language-model encodings for materials data. Exchange at UC Berkeley, Jan – Jun 2025.</p>
+          <p class="detail">GPA 90.4/100, rank 2 of 160. Outstanding Graduate Cadre (top ~5 %). Exchange at UC Berkeley, Jan – Jun 2025.</p>
         </div>
-
       </div>
     </div>
   </section>
+
   <section id="experience" aria-labelledby="h-exp">
     <div class="wrap">
       <h2 id="h-exp">Experience</h2>
@@ -265,7 +285,7 @@
         <div class="row">
           <p class="what"><strong>Apple</strong>, Data Analyst Intern, Beijing</p>
           <span class="when">Jun – Aug 2025</span>
-          <p class="detail">Built a statistical and machine-learning anomaly detector that flags high-risk stores in education-sales invoices across 3,300+ retail points.</p>
+          <p class="detail">Built a hybrid statistical / machine-learning anomaly detector to audit education-sales invoices across 3,300+ retail stores, flagging high-risk stores for early review; automated a data pipeline for traffic anomaly monitoring that feeds internal BI dashboards.</p>
         </div>
       </div>
     </div>
