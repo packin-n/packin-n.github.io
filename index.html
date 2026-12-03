@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuxin Qiu — Robotics, NUS</title>
-<meta name="description" content="Yuxin Qiu, M.Sc. Robotics student at the National University of Singapore. Robot learning, legged locomotion, wearable sensing for human–robot interaction.">
+<meta name="description" content="Yuxin Qiu, MSc Robotics student at the National University of Singapore. Robot learning, embodied AI and human–robot interaction.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yuxin Qiu — Robotics, NUS">
-<meta property="og:description" content="Robot learning, legged locomotion, wearable sensing for human–robot interaction. Looking for a research-assistant role on real robots.">
+<meta property="og:description" content="Robot learning, embodied AI and human–robot interaction. Looking for a research-assistant role on real robots, available from December 2026.">
 <meta property="og:url" content="https://packin-n.github.io/">
 <meta property="og:image" content="https://packin-n.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,9 +64,8 @@
   .fault { color: var(--fault); font-weight: 600; }
 
   /* sections */
-  section { border-top: 1px solid var(--rule); padding: 56px 0 24px; }
-  section > .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; }
-  h2 { font: 400 30px/1.15 var(--serif); margin: 0; position: sticky; top: 24px; align-self: start; }
+  section { padding: 40px 0 24px; }
+  h2 { font: 400 30px/1.15 var(--serif); margin: 0 0 28px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
   h3 { font: 500 22px/1.3 var(--serif); margin: 0 0 6px; }
   .meta { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
   p { margin: 0 0 14px; max-width: 40em; }
@@ -74,9 +73,9 @@
   ul.points li { margin-bottom: 6px; }
 
   /* projects */
-  .project { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
+  .project { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
   .project:last-child { border-bottom: 0; margin-bottom: 0; }
-  .project > img, .project > video { border: 1px solid var(--rule); background: #fff; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .project > img, .project > video { border: 1px solid var(--rule); background: #fff; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .project .links { font-size: 15px; margin-top: 4px; }
   .media-stack { display: grid; gap: 12px; align-content: start; }
   .media-stack video { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border: 1px solid var(--rule); }
@@ -99,7 +98,8 @@
 
   /* education / experience */
   .rows { display: grid; gap: 22px; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; max-width: 46em; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; }
+  .row .what, .row .detail { max-width: 46em; }
   .row .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
   .row .what { margin: 0; }
   .row .detail { grid-column: 1 / -1; color: var(--muted); font-size: 15.5px; margin: 0; }
@@ -108,13 +108,30 @@
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 40px; }
-    section > .wrap { grid-template-columns: 1fr; gap: 20px; }
-    h2 { position: static; }
     .project { grid-template-columns: 1fr; gap: 16px; }
     .bar nav { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  /* every project card: one 16:9 media on the left, text on the right */
+  .project .media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); background: #fff; }
+  .project figcaption { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .role { color: var(--ink); }
+  .project.feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 36px; padding-bottom: 40px; margin-bottom: 36px; }
+  .project.feature figcaption { margin-top: 10px; }
+  .points strong { font-weight: 600; color: var(--accent); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 4px; }
+  .card .media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); background: #fff; margin-bottom: 14px; }
+  .card h3 { font-size: 19px; line-height: 1.3; }
+  .card .meta { font-size: 14px; margin-bottom: 8px; }
+  .card p { font-size: 15.5px; line-height: 1.55; }
+  .card .links { font-size: 15px; }
+  .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .item h3 { font-size: 19px; margin-bottom: 2px; }
+  .item .meta { margin-bottom: 6px; }
+  .item p:last-child { font-size: 16px; margin: 0; }
+  @media (max-width: 860px) { .project.feature { grid-template-columns: 1fr; } .cards, .items { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -123,8 +140,8 @@
   <div class="wrap">
     <a class="who" href="#">Yuxin Qiu</a>
     <nav aria-label="Sections">
-      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#more">More work</a>
       <a href="#publications">Publications</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
@@ -138,9 +155,9 @@
     <div class="hero">
       <div>
         <h1>Yuxin Qiu</h1>
-        <p class="lede">M.Sc. Robotics student at the National University of Singapore. I work on robots that keep doing their job when things go wrong: legged control that survives a motor failure, and language and vision models turned into safe, closed-loop robot behaviour.</p>
-        <p class="sub">I also build wearable sensing for human–robot interaction: a knitted breathing belt that drives a biofeedback game in real time, published at E-Textiles 2026.</p>
-        <p class="avail">Looking for a research-assistant role with hands-on time on real robots (legged, mobile or humanoid platforms), available from December 2026.</p>
+        <p class="lede">MSc Robotics student at the National University of Singapore, working on robot learning and embodied AI: legged control that keeps walking after a hidden motor failure, and language and vision models turned into closed-loop robot behaviour.</p>
+        <p class="sub">I also build hardware for human–robot interaction, from a knitted breathing belt that drives a biofeedback game to a voice-interactive companion robot.</p>
+        <p class="avail">Looking for a research-assistant role with hands-on time on real robots, available from December 2026.</p>
         <div class="links">
           <a href="mailto:qiuyuxin818@gmail.com">qiuyuxin818@gmail.com</a>
           <a href="https://github.com/packin-n">GitHub</a>
@@ -148,93 +165,97 @@
         </div>
       </div>
       <figure>
-        <video src="assets/go2_fault.mp4" poster="assets/go2_fault_poster.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Two simulated Unitree Go2 robots side by side after the front-left calf motor dies: the learned policy keeps walking on three legs, the conventional trot controller falls."></video>
-        <figcaption><span class="fault">Front-left calf motor dies at t = 4 s.</span> Left: my PPO policy, which is never told about the failure, folds the dead leg and walks on. Right: a model-based trot controller in the same episode falls.</figcaption>
+        <video src="assets/go2_hero.mp4" poster="assets/go2_hero_poster.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="A simulated Unitree Go2 carrying 8 kg loses its front-left knee motor, lifts the dead leg and walks on three legs to a goal 10 m away."></video>
+        <figcaption><span class="fault">The front-left knee motor dies mid-walk.</span> The policy is never told which motor failed. Carrying 8 kg, it lifts the dead leg and walks on three to a goal 10 m away. Isaac Lab simulation.</figcaption>
       </figure>
     </div>
   </div>
 
-  <section id="research" aria-labelledby="h-research">
+  <section id="projects" aria-labelledby="h-projects">
     <div class="wrap">
-      <h2 id="h-research">Research</h2>
+      <h2 id="h-projects">Selected projects</h2>
       <div>
-        <article class="project">
-          <div class="media-stack">
-            <video src="assets/breath_belt_demo.mp4" poster="assets/breath_belt_demo_poster.jpg" width="478" height="600" autoplay muted loop playsinline preload="none" aria-label="Stretching the knitted sensor moves the character in the game."></video>
-            <img src="assets/breath_belt.jpg" width="782" height="458" alt="Knit structure of wool and conductive yarn, the finished belt, and the sensor wired to a NodeMCU ESP8266." loading="lazy">
+        <article class="project feature">
+          <figure>
+            <video class="media" src="assets/go2_terrain.mp4" poster="assets/go2_terrain_poster.jpg" width="960" height="540" autoplay muted loop playsinline preload="none" aria-label="Six simulated Go2 robots with the rear-right knee motor dead and a 5 kg load walk over flat ground, stairs, slopes and bumps they never saw in training."></video>
+            <figcaption>Rear-right knee motor dead, 5 kg load, on terrain not seen in training. The policy has no camera or height map.</figcaption>
+          </figure>
+          <div>
+            <h3>Fault-tolerant quadruped locomotion under hidden actuator failures</h3>
+            <p class="meta">NUS, ME5418 Machine Learning in Robotics, Oct – Nov 2026. <span class="role">Course project, lead developer.</span></p>
+            <p>Goal: keep a Unitree Go2 walking to its goal after a motor fails, without telling the policy that anything failed.</p>
+            <ul class="points">
+              <li>Built a hidden actuator-failure task in Isaac Lab: one of 12 motors loses torque at a random time while the robot carries 0–10 kg to a goal</li>
+              <li>Trained a blind PPO policy on 4,096 parallel environments with a fault-aware critic and a fault curriculum, reaching the goal in <strong>85%</strong> of flat-ground failure tests against 9% for a Raibert trot controller</li>
+              <li>Distilled a privileged teacher into a GRU student policy, raising goal arrival on unseen rough terrain from 36% to <strong>57%</strong></li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion">Code</a>
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/report.pdf">Report</a>
+              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/tree/main/videos">Result videos</a>
+            </div>
           </div>
+        </article>
+        <div class="cards">
+        <article class="card">
+          <figure><img class="media" src="assets/breath_belt.jpg" width="782" height="458" alt="Knit structure of wool and conductive yarn, the finished belt, and the sensor wired to a NodeMCU ESP8266." loading="lazy"></figure>
           <div>
             <h3>Knit, Breathe, Play: a knitted breathing belt for real-time biofeedback</h3>
-            <p class="meta">Scuola Superiore Sant’Anna, Italy and Istanbul Technical University, Feb – Nov 2026. Second author; sensor testing, signal processing, game and both user studies.</p>
-            <p>Goal: turn a machine-knitted strain sensor into a reliable real-time input, and test whether feedback from it helps people follow breathing techniques.</p>
-            <ul class="points">
-              <li>Characterized three knitted sensor variants under a 4 cm stretch, selecting the medium one (36.7 % resistance change); set a 20 % belt preload that cut signal spikes from 14–17 to 0.8 per minute</li>
-              <li>Built a 10 Hz sensing pipeline (ESP8266 voltage divider, 0.1 s low-pass, 30 s adaptive baseline, 20 s percentile normalization, 0.8 s least-squares slope) that classifies inhale / hold / exhale and moves the game character</li>
-              <li>Developed Breath Journey (Pygame), whose route encodes five breathing techniques; in a 5-person technical study the detector matched 80 % / 88 % of inhale / exhale samples with a 0.9–1.0 s delay</li>
-              <li>Ran an ethics-approved user study (12 people): with belt feedback the belt group (n = 6) held 78 % of target holds vs 50 % / 53 % and made 73 % of phase changes on time vs 56 % / 63 % for two baselines; median SUS 77.5</li>
-            </ul>
-            <img class="wide" src="assets/breath_game_screens.jpg" width="1400" height="882" alt="Breath Journey screens: fit check, game with belt feedback, game with pacer, and cue only." loading="lazy">
+            <p class="meta">Scuola Superiore Sant’Anna and Istanbul Technical University, Feb – Nov 2026. <span class="role">Research project, second author.</span></p>
+            <p>A machine-knitted strain sensor as a real-time breathing input for a biofeedback game. I tested the sensors, built the ESP8266 signal pipeline and the game, and ran both user studies; with feedback, 73% of phase changes were on time, against 56% without.</p>
             <div class="links">
               <a href="https://github.com/packin-n/Textile-Breath-Sensor-With-Game">Code</a>
               <a href="#publications">Paper</a>
             </div>
           </div>
         </article>
-
-        <div class="plain">
-          <h3>Language-model encoding of titanium-alloy processing routes</h3>
-          <p class="meta">Undergraduate thesis (independent), Xi’an Jiaotong University, Nov 2025 – Jun 2026. Advisor: Prof. Dezhen Xue.</p>
-          <p>Goal: predict the strength and ductility of titanium alloys from free-form, multi-step processing histories gathered from the literature.</p>
-          <ul class="points">
-            <li>Built an LLM and multimodal pipeline to extract composition–process–property data from 2,249 papers (64,583 records), standardized into 21,750 property records</li>
-            <li>Encoded multi-step processing routes as ordered key–value text with a further pre-trained ElementBERT, so new operations need no new features; a genetic algorithm inside each training fold kept 20–44 of 768 dimensions</li>
-            <li>Beat 31 expert features on elongation (R² 0.43 vs 0.35) and four other language-model encoders; screened 45,432 Ti-6Al-4V routes by the Pareto front of strength and ductility, ranked by prediction uncertainty</li>
-          </ul>
-        </div>
-
-        <div class="plain">
-          <h3>LLM-guided local search for grammatical evolution</h3>
-          <p class="meta">SPECIES Summer School, Spain, Aug – Nov 2025. Research participant, team of 7; advisor: Prof. J. Ignacio Hidalgo.</p>
-          <p>Goal: make the formulas found by grammatical evolution more interpretable for clinical prediction without losing accuracy.</p>
-          <ul class="points">
-            <li>Co-developed an LLM mutation operator for PonyGE2 that, every 20 generations, has an LLM rewrite the 10 fittest formulas into more interpretable ones, checks them against the grammar and maps them back into the population</li>
-            <li>Modified the GE source code and helped test six configurations × 30 runs on clinical HbA1c data (Gemini 2.5 Flash, local Gemma 3); three LLM variants gave more interpretable models than plain GE</li>
-          </ul>
+        <article class="card">
+          <figure><img class="media" src="assets/turtlebot_world_map.jpg" width="1001" height="600" alt="The five-room Gazebo house seen from above, next to its Cartographer map." loading="lazy"></figure>
+          <div>
+            <h3>Language-commanded mobile robot with vision-language grounding</h3>
+            <p class="meta">NUS, EE5112 Human–Robot Interaction, Sep – Oct 2026. <span class="role">Course project, co-developer.</span></p>
+            <p>Plain-English commands send a simulated TurtleBot3 to rooms through Nav2 and to objects found by a VLM, with lidar and odometry guiding the final approach. It reached the room in 19 of 20 trials and the object in 9 of 14, with no contacts.</p>
+            <div class="links">
+              <a href="https://github.com/packin-n/llm-turtlebot3-ros2">Code</a>
+              <a href="https://github.com/packin-n/llm-turtlebot3-ros2/blob/main/docs/report.pdf">Report</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><video class="media" src="assets/robodog.mp4" poster="assets/robodog_poster.jpg" width="960" height="540" autoplay muted loop playsinline preload="none" aria-label="A simulated quadruped told to go to the red chair finds it with its camera and walks up to it."></video></figure>
+          <div>
+            <h3>Language-controlled quadruped robot in MuJoCo</h3>
+            <p class="meta">NUS, EE5112 Human–Robot Interaction, Sep 2026. <span class="role">Course project, co-developer.</span></p>
+            <p>Typed English drives a walking quadruped through a schema-constrained LLM parser and a 50 Hz walking policy. With YOLOv8 and colour grounding it found and reached 11 of 12 named objects using only its own camera.</p>
+            <div class="links">
+              <a href="https://github.com/packin-n/llm-robodog-mujoco">Code</a>
+              <a href="https://github.com/packin-n/llm-robodog-mujoco/blob/main/docs/report.pdf">Report</a>
+            </div>
+          </div>
+        </article>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="projects" aria-labelledby="h-projects">
+  <section id="more" aria-labelledby="h-more">
     <div class="wrap">
-      <h2 id="h-projects">Robotics projects</h2>
-      <div>
-        <article class="project">
-          <video src="assets/go2_stairs.mp4" poster="assets/go2_stairs_poster.jpg" width="720" height="405" autoplay muted loop playsinline preload="none" aria-label="Simulated Go2 walking down stairs with a dead rear-right calf motor and a 5 kg load."></video>
-          <div>
-            <h3>Fault-tolerant quadruped locomotion under hidden motor failures</h3>
-            <p class="meta">NUS ME5418, Oct – Nov 2026. Team of 3, primary contributor; Isaac Lab, PyTorch, PPO.</p>
-            <p>Goal: keep a Unitree Go2 walking to its goal after a motor fails, without telling the policy that anything failed.</p>
-            <ul class="points">
-              <li>Designed a hidden-fault task on Turrisi et al.’s Go2 base: in 85 % of episodes one of 12 motors loses torque at a random time, under a 0–10 kg load on unseen rough terrain</li>
-              <li>Trained a blind PPO policy (45 inputs, 3×128 MLP) with a fault-aware critic, fault curriculum and failed-leg contact penalty: goal reached in 85 % of dead-motor runs vs 9 % for a trot/Raibert controller</li>
-              <li>Distilled a privileged teacher into a deployable GRU (256) student with DAgger on the same 45 inputs, raising rough-terrain arrival from 36 % to 57 %</li>
-            </ul>
-            <div class="links">
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion">Code</a>
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/report.pdf">Report</a>
-              <a href="https://github.com/packin-n/fault-tolerant-go2-locomotion/blob/main/docs/media/project_video.mp4">Video</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="course">
-          <h3>Course projects</h3>
-          <ul class="course-list">
-            <li><a href="https://github.com/packin-n/llm-turtlebot3-ros2">Language-commanded TurtleBot3 with vision-language grounding</a> (NUS EE5112, team of 2; ROS 2, Nav2): built the vision-guided approach controller with a lidar safety layer</li>
-            <li><a href="https://github.com/packin-n/llm-robodog-mujoco">Natural-language control of a MuJoCo quadruped</a> (NUS EE5112, team of 2): LLM command parser and YOLOv8 search-and-approach</li>
-            <li><a href="https://github.com/packin-n/microchip-ocr-from-scratch">Microchip-label OCR</a> (NUS ME5411, team of 4): image-processing pipeline written from scratch in NumPy and checked against OpenCV</li>
-          </ul>
+      <h2 id="h-more">More work</h2>
+      <div class="items">
+        <div class="item">
+          <h3>Voice-interactive companion robot on ESP32-S3 and Arduino</h3>
+          <p class="meta">Xi’an Jiaotong University, Mar – May 2026. <span class="role">Course project, project lead.</span></p>
+          <p>Led a tracked desktop robot that talks, shows its mood on an OLED screen and moves on request, with a voice assistant on an ESP32-S3 calling robot actions as tools and an Arduino base with an ultrasonic safe-stop.</p>
+        </div>
+        <div class="item">
+          <h3>Language-model encoding of titanium-alloy processing routes</h3>
+          <p class="meta">Xi’an Jiaotong University, Nov 2025 – Jun 2026. <span class="role">Undergraduate thesis, independent researcher.</span></p>
+          <p>Extracted 64,583 records from 2,249 papers with an LLM pipeline and encoded processing routes as text for a domain-adapted ElementBERT, outperforming a 31-feature expert baseline on elongation.</p>
+        </div>
+        <div class="item">
+          <h3>LLM-guided local search for grammatical evolution</h3>
+          <p class="meta">SPECIES Summer School, Spain, Aug – Nov 2025. <span class="role">Research project, co-author.</span></p>
+          <p>Co-developed an LLM mutation operator that rewrites the fittest formulas found by grammatical evolution into more interpretable ones, and modified and tested the evolution code on clinical data.</p>
         </div>
       </div>
     </div>
@@ -247,13 +268,13 @@
         <li>
           <span class="title">Knit, Breathe, Play: A Knitted Respiration Sensing Belt for Real-Time Biofeedback</span>
           <span class="authors">O. F. Erzurumluoglu, <span class="me">Y. Qiu</span>, S. Skach, A. Tuncay Atalay, O. Atalay, G. Ince, L. Cappello</span>
-          <span class="venue">E-Textiles 2026. Presented; final version in revision. <a href="https://github.com/packin-n/Textile-Breath-Sensor-With-Game">Code</a></span>
+          <span class="venue">E-Textiles 2026, presented; final version in revision. <a href="https://github.com/packin-n/Textile-Breath-Sensor-With-Game">Code</a></span>
           <span class="origin">Started at the <a href="https://www.santannapisa.it/en/node/312062">RoboTXpower seasonal school</a>, Scuola Superiore Sant’Anna, Pisa, Italy, Feb 2026.</span>
         </li>
         <li>
           <span class="title">Combining Grammatical Evolution with LLM-based Local Search to Improve Interpretability</span>
           <span class="authors">B. Sakallioglu, F. J. J. B. Santos, D. Parra, <span class="me">Y. Qiu</span>, M. Nicolau, L. Trujillo, J. I. Hidalgo</span>
-          <span class="venue">Applications of Evolutionary Computation (EvoApplications 2026), LNCS 16525, Springer. <a href="https://doi.org/10.1007/978-3-032-23607-4_14">doi:10.1007/978-3-032-23607-4_14</a></span>
+          <span class="venue">Applications of Evolutionary Computation, EvoApplications 2026, LNCS 16525, Springer. <a href="https://doi.org/10.1007/978-3-032-23607-4_14">doi:10.1007/978-3-032-23607-4_14</a></span>
           <span class="origin">Started at the <a href="https://species-society.org/summer-school-2025/">SPECIES summer school</a>, Moraira, Spain, Aug 2025.</span>
         </li>
       </ul>
@@ -265,14 +286,14 @@
       <h2 id="h-edu">Education</h2>
       <div class="rows">
         <div class="row">
-          <p class="what"><strong>National University of Singapore</strong>, M.Sc. in Robotics</p>
+          <p class="what"><strong>National University of Singapore</strong>, MSc in Robotics</p>
           <span class="when">Aug 2026 – present</span>
-          <p class="detail">Machine Learning in Robotics, Robot Vision and AI, Human-Robot Interaction, Robot Dynamics and Control, Robot Kinematics</p>
+          <p class="detail">Machine Learning in Robotics, Robot Vision and AI, Human–Robot Interaction, Robot Dynamics and Control, Robot Kinematics</p>
         </div>
         <div class="row">
-          <p class="what"><strong>Xi’an Jiaotong University</strong>, B.Eng. in Materials Science and Engineering (Academic Elite Program)</p>
+          <p class="what"><strong>Xi’an Jiaotong University</strong>, B.Eng. in Materials Science and Engineering, Academic Elite Program</p>
           <span class="when">Sep 2022 – Jun 2026</span>
-          <p class="detail">GPA 90.4/100, rank 2 of 160. Outstanding Graduate Cadre (top ~5 %). Exchange at UC Berkeley, Jan – Jun 2025.</p>
+          <p class="detail">GPA 90.4/100, ranked 2 of 160. Outstanding Graduate Cadre, top 5% of undergraduates. Academic Elite First-Class Scholarship, ranked 1 of 35. Exchange semester at UC Berkeley, Jan – Jun 2025.</p>
         </div>
       </div>
     </div>
@@ -285,7 +306,7 @@
         <div class="row">
           <p class="what"><strong>Apple</strong>, Data Analyst Intern, Beijing</p>
           <span class="when">Jun – Aug 2025</span>
-          <p class="detail">Built a hybrid statistical / machine-learning anomaly detector to audit education-sales invoices across 3,300+ retail stores, flagging high-risk stores for early review; automated a data pipeline for traffic anomaly monitoring that feeds internal BI dashboards.</p>
+          <p class="detail">Built a hybrid statistical and machine-learning anomaly detector to audit education-sales invoices across 3,300+ retail stores, flagging high-risk stores for early review, and automated a data pipeline for traffic anomaly monitoring that feeds internal BI dashboards.</p>
         </div>
       </div>
     </div>
